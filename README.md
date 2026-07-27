@@ -36,9 +36,10 @@ a schedule, this is deliberately not that tool.
 
 ## Install and run
 
+No install step needed — `uvx` fetches and runs it:
+
 ```sh
-uv tool install business-days-mcp     # or: pipx install business-days-mcp
-business-days-mcp                     # speaks MCP over stdio
+uvx --from git+https://github.com/Vessark/business-days-mcp business-days-mcp
 ```
 
 From a clone:
@@ -58,7 +59,12 @@ Add to your MCP client's config (Claude Desktop, or anything that speaks MCP):
 {
   "mcpServers": {
     "business-days": {
-      "command": "business-days-mcp"
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Vessark/business-days-mcp",
+        "business-days-mcp"
+      ]
     }
   }
 }

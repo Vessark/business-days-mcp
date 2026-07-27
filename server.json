@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Vessark/business-days-mcp",
+  "title": "Business Days & SLA",
+  "description": "Business-day, SLA, cron and recurrence calculations — offline, holiday-aware, no network.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Vessark/business-days-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vessark.com/mcp"
+    }
+  ]
+}
