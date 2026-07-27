@@ -116,6 +116,19 @@ data covers only the years the underlying dataset knows about, and a date
 outside that range is refused rather than silently answered as an ordinary
 working day.
 
+## Releasing
+
+Bump the version in both `pyproject.toml` and `server.json`, then push a
+matching tag:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+That runs the test suite, checks the tag agrees with both version fields, and
+republishes to the MCP registry. Authentication is GitHub OIDC, so no token is
+stored anywhere.
+
 ## About
 
 Built and maintained by [Vessark](https://vessark.com). The tools in this

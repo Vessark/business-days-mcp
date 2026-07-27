@@ -1,0 +1,48 @@
+name: Publish to MCP Registry
+
+# Publishes on a version tag. Authentication is GitHub OIDC — the token is
+# minted per run and expires in minutes, so no secret is stored anywhere.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # required for OIDC
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run the test suite
+        # A broken release is worse than a late one: the registry entry points
+        # callers at a live endpoint, so publishing is gated on green tests.
+        run: uv sync && uv run pytest -q
+
+      - name: Check the tag matches the declared versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          SERVER_VERSION=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          PROJECT_VERSION=$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)
+          echo "tag=$TAG server.json=$SERVER_VERSION pyproject=$PROJECT_VERSION"
+          if [ "$TAG" != "$SERVER_VERSION" ] || [ "$TAG" != "$PROJECT_VERSION" ]; then
+            echo "::error::Tag $TAG does not match server.json ($SERVER_VERSION) and pyproject.toml ($PROJECT_VERSION)"
+            exit 1
+          fi
+
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+
+      - name: Authenticate to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
