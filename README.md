@@ -1,5 +1,7 @@
 # business-days-mcp
 
+[![MCP server quality](https://glama.ai/mcp/servers/Vessark/business-days-mcp/badges/quality-score.svg)](https://glama.ai/mcp/servers/Vessark/business-days-mcp)
+
 An MCP server for the date arithmetic that support, billing and operations
 teams actually do: **is this a working day, when is this SLA due, what is the
 next working day after a bank holiday** — plus cron and recurrence-rule
@@ -36,7 +38,9 @@ a schedule, this is deliberately not that tool.
 
 ## Install and run
 
-No install step needed — `uvx` fetches and runs it:
+The hosted endpoint needs no install at all — see
+[Client configuration](#client-configuration). To run it yourself, `uvx`
+fetches and runs it:
 
 ```sh
 uvx --from git+https://github.com/Vessark/business-days-mcp business-days-mcp
@@ -53,7 +57,24 @@ uv run pytest                         # the tests are the documentation
 
 ## Client configuration
 
-Add to your MCP client's config (Claude Desktop, or anything that speaks MCP):
+### Hosted — nothing to install
+
+The quickest way in. The same tools, no install, no credentials:
+
+```json
+{
+  "mcpServers": {
+    "vessark": {
+      "url": "https://vessark.com/mcp"
+    }
+  }
+}
+```
+
+### Run it yourself
+
+If you would rather not depend on someone else's uptime, run it locally —
+it is the same code, and it never touches the network:
 
 ```json
 {
@@ -65,21 +86,6 @@ Add to your MCP client's config (Claude Desktop, or anything that speaks MCP):
         "git+https://github.com/Vessark/business-days-mcp",
         "business-days-mcp"
       ]
-    }
-  }
-}
-```
-
-### Hosted
-
-If you'd rather not run it, the same tools are available as a managed HTTP
-endpoint at `https://vessark.com/mcp` — no credentials needed for these:
-
-```json
-{
-  "mcpServers": {
-    "vessark": {
-      "url": "https://vessark.com/mcp"
     }
   }
 }
