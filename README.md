@@ -116,6 +116,19 @@ data covers only the years the underlying dataset knows about, and a date
 outside that range is refused rather than silently answered as an ordinary
 working day.
 
+## Prior art
+
+[`fbdo/business-day-mcp`](https://github.com/fbdo/business-day-mcp) covers
+business-day and holiday arithmetic and predates this server. If that is all
+you need, use it — it also exposes timezone-aware "today" and holiday listing,
+which this server does not.
+
+This one was built for a different centre of gravity: **SLA clocks** that count
+only business hours, and **cron / RRULE parsing** for the recurring side of the
+same work. The overlap in the business-day tools is real and the names are
+conventional; both servers are MIT licensed and both build on the excellent
+[`holidays`](https://pypi.org/project/holidays/) package.
+
 ## Releasing
 
 Bump the version in both `pyproject.toml` and `server.json`, then push a

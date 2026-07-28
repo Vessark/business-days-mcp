@@ -35,14 +35,29 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "next_business_day",
-        "description": "Find the first working day after a date.",
+        "description": (
+            "Returns the first working day strictly after the given date, stepping over "
+            "weekends and public holidays for the chosen country or subdivision. Read-only "
+            "and idempotent. The date itself is never returned even if it is a working day — "
+            "use is_business_day to test a single date, add_business_days to move a known "
+            "number of working days, or previous_business_day to step backwards. Country "
+            "defaults to US; subdivision narrows the holiday set (e.g. SCT for Scotland)."
+        ),
         "inputSchema": _schema(
             {"date": _DATE, "country": _COUNTRY, "subdivision": _SUBDIVISION}, ["date"]
         ),
     },
     {
         "name": "previous_business_day",
-        "description": "Find the last working day before a date.",
+        "description": (
+            "Returns the last working day strictly before the given date, stepping back over "
+            "weekends and public holidays for the chosen country or subdivision. Read-only "
+            "and idempotent. The date itself is never returned even if it is a working day — "
+            "use is_business_day to test a single date, add_business_days with a negative "
+            "count to move several working days back, or next_business_day to step forwards. "
+            "Country defaults to US; subdivision narrows the holiday set (e.g. SCT for "
+            "Scotland)."
+        ),
         "inputSchema": _schema(
             {"date": _DATE, "country": _COUNTRY, "subdivision": _SUBDIVISION}, ["date"]
         ),
@@ -87,10 +102,19 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "first_business_day_of_month",
-        "description": "Returns the first working day of a given month.",
+        "description": (
+            "Returns the first working day of a calendar month, scanning forward from the "
+            "1st past weekends and public holidays for the chosen country or subdivision. "
+            "Read-only; nothing is scheduled. Use this for month-opening deadlines such as "
+            "billing runs or reporting cut-offs; use last_business_day_of_month for the "
+            "closing end of a month, and next_business_day to step relative to an arbitrary "
+            "date rather than a month boundary. Country defaults to US; subdivision narrows "
+            "the holiday set (e.g. SCT for Scotland), so the answer can differ between "
+            "regions of the same country."
+        ),
         "inputSchema": _schema(
             {
-                "year": {"type": "integer"},
+                "year": {"type": "integer", "description": "Four-digit calendar year."},
                 "month": {"type": "integer", "description": "1-12."},
                 "country": _COUNTRY,
                 "subdivision": _SUBDIVISION,
@@ -100,10 +124,19 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "last_business_day_of_month",
-        "description": "Returns the last working day of a given month.",
+        "description": (
+            "Returns the last working day of a calendar month, scanning backwards from the "
+            "final calendar day past weekends and public holidays for the chosen country or "
+            "subdivision. Read-only; nothing is scheduled. Use this for month-end deadlines "
+            "such as payroll, invoicing or period close; use first_business_day_of_month for "
+            "the opening end of a month, and previous_business_day to step relative to an "
+            "arbitrary date rather than a month boundary. Country defaults to US; subdivision "
+            "narrows the holiday set (e.g. SCT for Scotland), so the answer can differ "
+            "between regions of the same country."
+        ),
         "inputSchema": _schema(
             {
-                "year": {"type": "integer"},
+                "year": {"type": "integer", "description": "Four-digit calendar year."},
                 "month": {"type": "integer", "description": "1-12."},
                 "country": _COUNTRY,
                 "subdivision": _SUBDIVISION,
