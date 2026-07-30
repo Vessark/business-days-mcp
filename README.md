@@ -144,9 +144,10 @@ matching tag:
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-That runs the test suite, checks the tag agrees with both version fields, and
-republishes to the MCP registry. Authentication is GitHub OIDC, so no token is
-stored anywhere.
+That runs the test suite, checks the tag agrees with both version fields,
+publishes to PyPI, and republishes to the MCP registry. Both use GitHub OIDC —
+PyPI via Trusted Publishing — so there is no API token in this repository, in a
+secret store, or on any machine.
 
 ## About
 
